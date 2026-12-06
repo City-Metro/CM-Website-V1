@@ -74,16 +74,16 @@ function renderHeader() {
   // The menu panel starts right under the header, however tall the announcement bar above it is.
   const headerEl = document.querySelector(".site-header");
   const placeNav = () => { nav.style.top = Math.round(headerEl.getBoundingClientRect().bottom) + "px"; };
-  btn.onclick = () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; if (o) placeNav(); };
+  btn.onclick = () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); document.documentElement.style.overflow = o ? "hidden" : ""; if (o) placeNav(); };
   window.addEventListener("resize", () => {
     if (!nav.classList.contains("open")) return;
-    if (window.innerWidth > 900) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; return; } // don't leave the page scroll-locked after rotating/resizing
+    if (window.innerWidth > 900) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); document.documentElement.style.overflow = ""; return; } // don't leave the page scroll-locked after rotating/resizing
     placeNav();
   });
   document.addEventListener("keydown", (e) => { // Escape closes the menu and any open dropdown
     if (e.key !== "Escape") return;
     document.querySelectorAll(".has-dd.open").forEach(x => { x.classList.remove("open"); x.querySelector(".dd-toggle").setAttribute("aria-expanded", "false"); });
-    if (nav.classList.contains("open")) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; btn.focus(); }
+    if (nav.classList.contains("open")) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); document.documentElement.style.overflow = ""; btn.focus(); }
   });
   document.querySelectorAll(".dd-toggle").forEach(t => t.onclick = (e) => {
     e.stopPropagation();
