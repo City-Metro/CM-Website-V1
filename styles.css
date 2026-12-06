@@ -386,10 +386,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .fare-hero{padding:28px;border-radius:22px}
 .fare-card{padding:20px;border-radius:22px;gap:16px}
 .tl-year{font-size:1.5rem}
-.hero-img .container{padding-top:72px;padding-bottom:48px}
-.hero-img p{font-size:1.1rem}
-.hero-home{padding:56px 0 32px}
-.hero-home p{font-size:1.1rem}
 .sec{padding-top:40px}
 .promo{padding:24px;border-radius:22px}
 .stats{margin-top:36px}
@@ -409,7 +405,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:800px){
 .hub{grid-template-columns:minmax(0,1fr)}
 .hub-panel{min-width:0}
-.hero-img{min-height:min(68vh,520px)}
 .tabs{width:100%}
 .tab{flex:1;min-width:0}
 }
@@ -433,3 +428,10 @@ html{scroll-padding-top:88px}
 .announce{font-size:.88rem;line-height:1.4;padding:8px 40px;text-align:center}
 .announce button{right:6px;width:36px;height:36px}
 }
+
+/* front page hero buttons: keep their original size/layout (not full width) */
+.hero-img .btn-row .btn,.hero-home .btn-row .btn{flex:0 1 auto}
+/* nothing should ever push a page wider than the screen */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,svg,video,iframe,table{max-width:100%}
