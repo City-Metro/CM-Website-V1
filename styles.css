@@ -344,3 +344,92 @@ a.lb:hover,a.lb:focus-visible{transform:scale(1.08);outline:2px solid var(--blue
 /* keep text sizes consistent on iPhone/iPad (stops Safari enlarging some text, such as the banner link) */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .announce a{font:inherit;text-decoration:underline}
+
+/* ---- v5: mobile fixes & polish ---- */
+/* aspect-ratio + min-height was forcing the image block ~513px wide, which made every page scroll sideways on phones */
+.about-img,.nf-img{width:100%;min-width:0;max-width:100%;overflow:hidden}
+/* grids: never ask for a column wider than the screen (300px minimum broke 320px phones) */
+.lines-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.split-2,.promos{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.line-card,.card,.promo,.pv{overflow-wrap:break-word;min-width:0}
+.crumbs{line-height:1.5}
+.line-card a{text-underline-offset:3px}
+.btn-row{align-items:stretch}
+
+@media (max-width:600px){
+.container{padding:0 20px}
+.crumbs{padding-top:20px;font-size:.9rem}
+.about-title{margin:8px 0 10px}
+.lead-left{font-size:1.05rem}
+.about-img{aspect-ratio:16/9;min-height:0;border-radius:20px;margin:22px 0}
+.nf-img{min-height:0;aspect-ratio:16/9;border-radius:20px}
+.h2{margin:40px 0 10px}
+.measure{font-size:1.02rem}
+.lines-grid,.split-2{gap:14px;margin:18px 0 20px}
+.line-card{border-radius:20px;padding:20px}
+.line-card h3{font-size:1.15rem;margin-bottom:8px}
+/* cards with an icon: icon sits beside the text instead of stacking on top of it */
+.line-card:has(>.line-icon){display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:16px;align-items:start}
+.line-card:has(>.line-icon)>.line-icon{grid-row:1/span 3;width:52px;height:52px;border-radius:14px;font-size:1.7rem;margin:0}
+.line-card:has(>.line-icon)>.line-icon svg{width:30px;height:30px}
+.line-card:has(>.line-icon)>.line-icon svg[viewBox="0 0 100 100"]{width:34px;height:34px}
+.line-card:has(>.line-icon)>:not(.line-icon){grid-column:2}
+.line-card:has(>.line-icon) h3{margin-top:2px}
+/* fare cards: compact */
+.line-card .big{font-size:1.9rem;margin:0 0 4px}
+/* buttons: full-width, easy to tap */
+.btn-row{gap:10px}
+.btn-row .btn{flex:1 1 100%}
+.cta-band{margin:44px 0;padding:34px 20px;border-radius:22px}
+.cta-band .btn-row a.btn{min-width:0}
+.about-img + .btn-row{margin-top:0}
+.fare-hero{padding:28px;border-radius:22px}
+.fare-card{padding:20px;border-radius:22px;gap:16px}
+.tl-year{font-size:1.5rem}
+.hero-img .container{padding-top:72px;padding-bottom:48px}
+.hero-img p{font-size:1.1rem}
+.hero-home{padding:56px 0 32px}
+.hero-home p{font-size:1.1rem}
+.sec{padding-top:40px}
+.promo{padding:24px;border-radius:22px}
+.stats{margin-top:36px}
+.footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.legal{flex-direction:column;gap:10px}
+.social a{padding:10px 14px}
+.prose{padding-bottom:40px}
+}
+@media (max-width:360px){
+.footer-cols{grid-template-columns:1fr}
+.hub-head,.hub-body{padding-left:16px;padding-right:16px}
+}
+
+/* fare prices were picking up the muted card-text colour */
+.line-card .big,.card .big{color:var(--text)}
+/* home: the trip panel inputs were stretching the single mobile column past the screen edge */
+@media (max-width:800px){
+.hub{grid-template-columns:minmax(0,1fr)}
+.hub-panel{min-width:0}
+.hero-img{min-height:min(68vh,520px)}
+.tabs{width:100%}
+.tab{flex:1;min-width:0}
+}
+@media (max-width:600px){
+.field{gap:10px;padding:0 14px}
+.field span{min-width:40px}
+.trip-card{padding:18px;border-radius:20px}
+.trip-time{font-size:2.1rem}
+.mode-tab{padding:9px 14px}
+}
+
+/* ---- v5: small polish ---- */
+html{scroll-padding-top:88px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+
+@media (prefers-color-scheme:dark){:focus-visible{outline-color:#7aa7ee}}
+.plan-panel :focus-visible,.cta-band :focus-visible,.fare-hero :focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* announcement bar: shorter on phones so it doesn't eat the first screen */
+@media (max-width:600px){
+.announce{font-size:.88rem;line-height:1.4;padding:8px 40px;text-align:center}
+.announce button{right:6px;width:36px;height:36px}
+}
