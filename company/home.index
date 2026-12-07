@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The company behind City Metro | City Metro Transit</title><meta name="description" content="City Metro Transit owns and operates City Metro, rail and bus service for Lego City County.">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/logo.png" type="image/png">
+</head><body>
+<div id="site-header"></div>
+<main>
+<section class="hero-img"><div class="container">
+<h1>Moving Lego City County</h1>
+<p>City Metro Transit is the semi-government, semi-public company that owns and operates City Metro, the brand riders know.</p>
+<div class="btn-row"><a class="btn" href="/company/our-company">Our company</a><a class="btn ghost" href="/company/investors">Investors</a></div></div></section>
+<div class="container"><div class="stats"><div class="stat"><b>24/7</b><span>Rail and bus service</span></div><div class="stat"><b>2022</b><span>Expansion began</span></div><div class="stat"><b>1</b><span>Brand: City Metro</span></div><div class="stat"><b>LC</b><span>Lego City County</span></div></div>
+<h2 class="h2">One company, one brand</h2>
+<p class="measure"><strong>City Metro</strong> is what you ride. <strong>City Metro Transit</strong> is who stands behind it: a semi-government, semi-public company with government leadership and revenue reporting open to shareholders. Formerly the Lego City County Metropolitan Transportation Authority, we took our new name on December 6, 2026. <a href="/company/renaming">Read about the change.</a></p>
+<div class="grid"><div class="card"><h3>Our Company</h3><p>Who we are, how we are governed, and where we came from.</p></div><div class="card"><h3>Our Work</h3><p>Rail, bus and the digital tools that connect the county.</p></div><div class="card"><h3>Careers</h3><p>Join the team. Applications are accepted in person.</p></div><div class="card"><h3>Investors</h3><p>Open financial information for our shareholders.</p></div></div><div class="cta-band"><h2>Riding today?</h2><p>Plans, fares and live alerts are on City Metro.</p><a class="btn" href="https://citymetro.xyz">Visit City Metro</a></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="/company/company.js"></script>
+</body></html>
