@@ -67,3 +67,4 @@ th,td{padding:12px 12px 12px 0}table{font-size:.92rem}th{white-space:nowrap}
 .disc{flex-direction:column}
 }
 @media(max-width:860px){header.top .bar{border:0}header.top{border-bottom:1px solid var(--text)}}
+@media (prefers-color-scheme:dark){.brand img{filter:brightness(0) invert(1)}}
