@@ -92,7 +92,16 @@
 
   /* ---------- stations + plan form (home and /trip) ---------- */
   let stationsP = null;
-  const getStations = () => (stationsP ||= fetchJson(CFG.TRIP_API + '/api/stations').catch(e => { stationsP = null; throw e; }));
+  let streets = [];
+  const made = new Map();   // addresses built while typing
+  const getStations = () => (stationsP ||= Promise.all([
+    fetchJson(CFG.TRIP_API + '/api/stations'),
+    fetchJson(CFG.TRIP_API + '/api/streets').catch(() => []),
+    fetchJson(CFG.TRIP_API + '/api/pois').catch(() => [])
+  ]).then(([stations, st, pois]) => {
+    streets = st;
+    return [...stations, ...pois.map(p => ({ id: 'p' + p.id, name: p.name, x: p.x, y: p.y, street: 'Place', pt: true }))];
+  }).catch(e => { stationsP = null; throw e; }));
   function findStation(list, q) {
     q = String(q || '').trim().toLowerCase(); if (!q) return null;
     if (/^\d+$/.test(q)) { const s = list.find(x => String(x.id) === q); if (s) return s; }
@@ -129,7 +138,26 @@
     const lim = q.length <= 4 ? 1 : Math.min(4, Math.round(q.length * 0.25));
     return d <= lim ? 30 - d : 0;
   }
+  function addresses(q) {
+    const m = /^\s*(\d+)(?:\s+(.*))?$/.exec(q); if (!m) return [];
+    const n = Number(m[1]), typed = norm(m[2]), out = [];
+    for (const s of streets) {
+      const a = s.num_start, b = s.num_end;
+      if (a == null || b == null || !s.name || n < Math.min(a, b) || n > Math.max(a, b)) continue;
+      if (typed && !scoreStation(s.name, typed)) continue;
+      let pts; try { pts = JSON.parse(s.points_json); } catch { continue; }
+      if (pts.length < 2) continue;
+      const lens = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+      let left = (a === b ? 0 : (n - a) / (b - a)) * lens.reduce((x, y) => x + y, 0), i = 0;
+      while (i < lens.length - 1 && left > lens[i]) left -= lens[i++];
+      const t = lens[i] ? left / lens[i] : 0, p = pts[i], r = pts[i + 1];
+      const hit = { id: `a${s.id}-${n}`, name: `${n} ${s.name}`, x: p[0] + (r[0] - p[0]) * t, y: p[1] + (r[1] - p[1]) * t, street: 'Address', pt: true };
+      made.set(hit.id, hit); out.push(hit);
+    }
+    return out.slice(0, 8);
+  }
   function suggest(list, q, max = 8) {
+    const found = addresses(q); if (found.length) return found;
     const nq = norm(q);
     const byName = (x, y) => x.name.localeCompare(y.name);
     if (!nq) return list.slice().sort(byName).slice(0, max);
@@ -186,19 +214,26 @@
       let stations;
       try { stations = await getStations(); } catch { location.href = CFG.PLANNER_HOME; return; }
       const resolve = input => {
-        const byId = input.dataset.id && stations.find(s => String(s.id) === input.dataset.id);
-        return byId && byId.name === input.value ? byId : findStation(stations, input.value);
+        const byId = input.dataset.id && (made.get(input.dataset.id) || stations.find(s => String(s.id) === input.dataset.id));
+        if (byId && byId.name === input.value) return byId;
+        const typed = norm(input.value);
+        return addresses(input.value).find(h => norm(h.name) === typed) || findStation(stations, input.value);
       };
       const a = resolve(from), b = resolve(to);
       const bad = !a ? from : !b ? to : null;
       if (bad) {
         const alts = suggest(stations, bad.value, 4);
-        say(`We couldn’t find “${bad.value.trim()}”.${alts.length ? ' Did you mean:' : ' Pick a station from the suggestions.'}`,
+        say(`We couldn’t find “${bad.value.trim()}”.${alts.length ? ' Did you mean:' : ' Pick one from the suggestions.'}`,
           ...alts.map(s => el('button', { type: 'button', class: 'sugg-btn', text: s.name, onclick: () => { bad.value = s.name; bad.dataset.id = s.id; say(); } })));
         return;
       }
       if (a.id === b.id) return say('Choose a different destination.');
-      location.href = `${CFG.PLANNER_URL}?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}`;
+      const q = new URLSearchParams();
+      for (const [key, p] of [['from', a], ['to', b]]) {
+        if (p.pt) { q.set(key[0] + 'p', `${Math.round(p.x)},${Math.round(p.y)}`); q.set(key[0] + 'n', p.name); }
+        else q.set(key, p.id);
+      }
+      location.href = `${CFG.PLANNER_URL}?${q}`;
     });
   }
 
