@@ -10,11 +10,9 @@ const NAV = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about", items: [
     { label: "Rail & Bus Lines", href: "/lines" },
+    { label: "City Metro Transit", href: "/company/home" },
     { label: "City Metro Shop", href: "https://shop.citymetro.xyz" },
     { label: "Museum", href: "https://museum.citymetro.xyz" },
-    { label: "Support", href: "https://support.citymetro.xyz" },
-    { label: "Republic State Railways", href: "https://rsr.citymetro.xyz" },
-    { label: "City MetroLink", href: "https://metrolink.citymetro.xyz" },
     { label: "Web Services Status", href: "https://status.citymetro.xyz" },
     { label: "Customer Code of Conduct", href: "https://police.citymetro.xyz/customercodeofconduct.pdf" },
     { label: "Contact", href: "/contact" } ] },
@@ -23,14 +21,15 @@ const NAV = [
   { label: "Ride", href: "/ride", items: [
     { label: "City Metro Rail", href: "/rail" },
     { label: "City Metro Bus", href: "/bus" },
+    { label: "Support Center", href: "https://support.citymetro.xyz" },
     { label: "Trip Planner", href: "https://trip-planner.citymetro.xyz" },
     { label: "Map", href: "https://map.citymetro.xyz" },
     { label: "Alerts", href: "https://alerts.citymetro.xyz" },
     { label: "Single Sign-On", href: "https://auth.citymetro.xyz" } ] },
   { label: "Safety", href: "/safety", items: [
     { label: "Transit Police", href: "https://police.citymetro.xyz" },
-    { label: "Lego City Police", href: "https://lcpolice.wordpress.com" },
-    { label: "LCSD", href: "https://lcsdonline.wordpress.com" } ] }
+    { label: "Lego City Police", href: "https://lccity.republicstates.xyz/police/home" },
+    { label: "Lego City County Sheriff's Department", href: "https://lccounty.republicstates.xyz/sheriff/home" } ] }
 ];
 
 // Noupe assistant: paste the embed code Noupe gives you between the backticks.
